@@ -174,7 +174,17 @@ Para aplicações críticas: CKU_híbrida = Argon2id(φ(G)‖s‖f), com fator s
 
 Frente ao Fuzzy Vault e aos fuzzy extractors, dispensa-se a correção de erro — o dado STR, após tipagem e canonização, é representação **discreta e estável** do genótipo, não medida fenotípica contínua — evitando vetores de ataque da maquinaria de tolerância a ruído (pontos chaff, informações auxiliares). Frente ao BioHashing, a revogabilidade migra do domínio projetado para o fator separado. Frente a **Al-Qudsy (2025)** — que cifra perfis genéticos com AES-256 e os oculta por esteganografia em imagens médicas — a diferença é categórica: lá o perfil é o **dado protegido**; aqui, a **fonte de derivação da chave**. As abordagens são complementares; notavelmente, aquela proposta não quantifica a entropia da fonte, não modela o adversário que conhece as frequências públicas, não emprega KDF memory-hard nem delimita o modelo de ameaça — precisamente as dimensões que este trabalho estabelece como condição de rigor. Até onde alcança nossa revisão, a quantificação aqui apresentada é inédita no contexto STR.
 
-### 4.6 Limitações
+### 4.6 Aderência ao cenário pós-quântico
+
+A pergunta natural diante de um esquema de derivação de chaves é se ele sobreviveria à chegada de um computador quântico criptograficamente relevante. A resposta, neste trabalho, é afirmativa quanto ao método e negativa quanto à fonte — e a distinção é justamente o ponto.
+
+Quanto ao método, o algoritmo de Shor compromete RSA, Diffie-Hellman e a criptografia de curvas elípticas, mas não as primitivas aqui empregadas. O Argon2id é uma função de derivação *memory-hard*, cuja segurança repousa em custo de memória e não em estrutura algébrica — não há, até o presente, aceleração quântica conhecida que o reduza de forma dramática. O AES-256, por sua vez, perde apenas metade de sua margem ao ataque de Grover (busca não estruturada com ganho quadrático), o que o mantém em um patamar de 128 bits, adequado ao contexto. Vale ainda registrar que o NIST já formalizou os padrões pós-quânticos — FIPS 203 (ML-KEM), 204 (ML-DSA) e 205 (SLH-DSA) — e estabeleceu um cronograma de depreciação das primitivas clássicas por volta de 2030, com retirada definitiva na década seguinte.
+
+Quanto à fonte, o quadro se inverte. A entropia disponível no perfil de STRs analisado situa-se em 17,7 bits no espaço canônico (pior caso: 13,6 pela min-entropia), muito abaixo da recomendação de 128 bits para segurança contemporânea. Esse é um limite de *espaço de chaves*, não de resistência criptográfica: um adversário não precisaria de um computador quântico, apenas de busca exaustiva — viável em hardware ordinário. O ponto é independente do horizonte tecnológico.
+
+Conclui-se que a resistência pós-quântica do KDF não compensa a falta de entropia da fonte: são eixos ortogonais de análise. O mérito da proposta está em demonstrar a viabilidade da derivação determinística a partir de dados forenses com as garantias atuais; o aumento da entropia — pela ampliação do painel (23 loci, indels) ou pela adoção do modelo híbrido — configura-se como condição necessária para qualquer ambição de segurança de longo prazo, e não como corretivo de uma falha metodológica.
+
+### 4.7 Limitações
 
 **Estruturais** (nenhum experimento adicional remove): gêmeos monozigóticos derivam chaves idênticas (mitigação: CKU Ampliada com marcadores somáticos/epigenéticos, ou modelo híbrido); irrevogabilidade do DNA (mitigada pela substituição do fator secreto); obtenção direta de amostra biológica — contorna a enumeração, exigindo proteção **operacional** de coleta, não criptográfica; entropia limitada da fonte (17,7/13,6 bits).
 
@@ -208,6 +218,7 @@ Dados biométricos são identificadores naturais, mas segredos pobres: conhecido
 - BUTLER, John M. *Advanced topics in forensic DNA typing: methodology*. San Diego: Elsevier Academic Press, 2011.
 - BUTLER, John M. *Advanced topics in forensic DNA typing: interpretation*. San Diego: Academic Press, 2015.
 - DODIS, Yevgeniy; OSTROVSKY, Rafail; REYZIN, Leonid; SMITH, Adam. Fuzzy extractors: how to generate strong keys from biometrics and other noisy data. *SIAM Journal on Computing*, v. 38, n. 1, p. 97-139, 2008.
+- GROVER, Lov K. A fast quantum mechanical algorithm for database search. In: ANNUAL ACM SYMPOSIUM ON THEORY OF COMPUTING (STOC), 28., 1996, Filadélfia. *Proceedings…* New York: ACM, 1996. p. 212-219.
 - INTERNET ENGINEERING TASK FORCE. *RFC 9106: Argon2 memory-hard function for password hashing and proof-of-work applications*, 2021.
 - JAIN, Anil K.; FLYNN, Patrick; ROSS, Arun A. (org.). *Handbook of biometrics*. New York: Springer, 2007.
 - JEFFREYS, Alec J.; WILSON, Victoria; THEIN, Swee Lay. Individual-specific "fingerprints" of human DNA. *Nature*, v. 316, p. 76-79, 1985.
@@ -215,9 +226,13 @@ Dados biométricos são identificadores naturais, mas segredos pobres: conhecido
 - NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY. *SP 800-22 Rev. 1a: a statistical test suite for random and pseudorandom number generators for cryptographic applications*. Gaithersburg: NIST, 2010.
 - NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY. *FIPS 180-4: Secure Hash Standard (SHS)*. Gaithersburg: NIST, 2015a.
 - NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY. *FIPS 202: SHA-3 standard: permutation-based hash and extendable-output functions*. Gaithersburg: NIST, 2015b.
+- NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY. *FIPS 203: Module-lattice-based key-encapsulation mechanism standard*. Gaithersburg: NIST, 2024a.
+- NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY. *FIPS 204: Module-lattice-based digital signature standard*. Gaithersburg: NIST, 2024b.
+- NATIONAL INSTITUTE OF STANDARDS AND TECHNOLOGY. *FIPS 205: Stateless hash-based digital signature standard*. Gaithersburg: NIST, 2024c.
 - O'CONNOR, Jack; AUMASSON, Jean-Philippe; NEVES, Samuel; WILCOX-O'HEARN, Zooko. *BLAKE3: one function, fast everywhere*. 2020.
 - PROMEGA CORPORATION. *PowerPlex® Fusion 6C System: technical manual*. Madison: Promega, 2023.
 - RÉNYI, Alfréd. On measures of entropy and information. In: BERKELEY SYMPOSIUM ON MATHEMATICAL STATISTICS AND PROBABILITY, 4., 1960, Berkeley. *Proceedings…* Berkeley: University of California Press, 1961. p. 547-561.
+- SHOR, Peter W. Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer. *SIAM Journal on Computing*, v. 26, n. 5, p. 1484-1509, 1997.
 - STALLINGS, William. *Cryptography and network security: principles and practice*. 8. ed. Harlow: Pearson, 2021.
 - TEOH, Andrew B. J.; NGO, David C. L.; GOH, Alwyn. Biohashing: two factor authentication featuring fingerprint data and tokenised random number. *Pattern Recognition*, v. 37, n. 11, p. 2245-2255, 2004.
 
