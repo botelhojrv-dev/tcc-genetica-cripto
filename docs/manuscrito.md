@@ -2,7 +2,7 @@
 
 > **Estado:** Manuscrito IMRaD atualizado com os resultados da revisão v7 do TCC (novembro/2026)
 > **Formato alvo:** artigo de iniciação científica — submissão ao periódico eletrônico da UNICID
-> **Fonte dos dados:** docs/tcc_ckuv7 revisão.md (TCC completo) e docs/artigo cku revisao 2 v7.md (artigo enviado à orientadora)
+> **Fonte dos dados:** docs/versoes/tcc_cku_v7_revisao.md (TCC completo) e docs/artigo/artigo_cku_revisao2_v7.md (artigo enviado à orientadora)
 
 ---
 

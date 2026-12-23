@@ -15,10 +15,10 @@ e tese doutoral. Investiga a viabilidade de derivar material criptográfico
 | `src/derivacao.py` | ✅ Testado | 11/11 testes |
 | `tests/test_determinismo.py` | ✅ Testado | 4/4 testes (determinismo condicional + canonização) |
 | Suíte completa | 🟢 **25/25** | ~7 s |
-| Manuscrito v7 (artigo + TCC) | ✅ | `docs/manuscrito.md`, `docs/artigo cku revisao 2 v7.md`, `docs/tcc_ckuv7 revisão.md` |
-| Fluxograma da metodologia | ✅ | `docs/fluxograma.md` (Mermaid) |
-| Discussão do gap de entropia | ✅ | `docs/discussao_gap_entropia.md` |
-| Resumo executivo | ✅ | `docs/resumo_executivo.md` |
+| Manuscrito v7 (artigo + TCC) | ✅ | `docs/manuscrito.md`, `docs/artigo/artigo_cku_revisao2_v7.md`, `docs/versoes/tcc_cku_v7_revisao.md` |
+| Fluxograma da metodologia | ✅ | `docs/apoio/fluxograma.md` (Mermaid) |
+| Discussão do gap de entropia | ✅ | `docs/apoio/discussao_gap_entropia.md` |
+| Resumo executivo | ✅ | `docs/apoio/resumo_executivo.md` |
 
 ## Resultados principais
 
@@ -50,7 +50,7 @@ reproduzivelmente (semente fixa seed=2024).
 (canônica; pior caso min-entropia 13,61) não são suficientes para os
 128 bits de segurança contemporâneos sem fator secreto adicional
 (modelo híbrido, ~58 bits).
-Ver `docs/discussao_gap_entropia.md` para a análise completa.
+Ver `docs/apoio/discussao_gap_entropia.md` para a análise completa.
 
 ## Estrutura do projeto
 
@@ -64,6 +64,9 @@ src/              -> módulos Python da metodologia (código estável)
 tests/            -> testes automatizados (pytest)
 results/figures/  -> figuras geradas (Matplotlib)
 docs/             -> documentação, fluxograma, discussões
+docs/artigo/      -> artigo submetido à orientadora
+docs/versoes/     -> versões anteriores do TCC (v6, v7)
+docs/apoio/       -> fluxograma, resumo, discussões de apoio
 ```
 
 ## Setup rápido
@@ -105,7 +108,7 @@ Chave AES-256 (32 bytes)
 3. Canonização do perfil + Argon2id (`src/derivacao.py`)
 4. Validação estatística: chi-quadrado, equilíbrio de bits, avalanche
 
-Fluxograma completo: `docs/fluxograma.md` · Discussão de segurança: `docs/discussao_gap_entropia.md`
+Fluxograma completo: `docs/apoio/fluxograma.md` · Discussão de segurança: `docs/apoio/discussao_gap_entropia.md`
 
 ## Hardware de referência
 
