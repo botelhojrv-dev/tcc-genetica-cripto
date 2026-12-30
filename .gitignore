@@ -28,6 +28,9 @@ venv/
 results/figures/*.png
 results/tables/*.csv
 
+# === Referências em PDF (binários grandes; links no README da pasta) ===
+docs/referencias/*.pdf
+
 # === Sistema ===
 .DS_Store
 Thumbs.db
